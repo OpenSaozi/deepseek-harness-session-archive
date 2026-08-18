@@ -1,0 +1,126 @@
+.archiveSection {
+  flex: none;
+  margin: 4px 0 0 -4px;
+  padding: 4px var(--dsh-session-list-edge-inset, 8px) 0 4px;
+  border-top: 1px solid var(--dsw-alias-border-l2);
+}
+
+.archiveHeader {
+  width: 100%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  border: none;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 6px;
+  text-align: left;
+}
+
+.archiveHeader:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.archiveHeaderTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.archiveList {
+  max-height: 176px;
+  overflow-y: auto;
+  padding: 2px 0 4px;
+}
+
+.archiveRow {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 8px;
+}
+
+.archiveRow:hover {
+  background: color-mix(in srgb, var(--dsw-alias-interactive-bg-hover) 72%, transparent);
+}
+
+.archiveOpen {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.archiveSelected {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.archiveTitle {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.archiveMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--dsw-alias-label-tertiary);
+  line-height: 14px;
+}
+
+.archiveMeta > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.restoreButton {
+  flex: none;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: var(--dsw-alias-brand);
+  border-radius: 6px;
+  padding: 0 8px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.restoreButton:hover:not(:disabled) {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.restoreButton:disabled {
+  color: var(--dsw-alias-label-dimmed);
+  cursor: default;
+}
+
+.archiveEmpty {
+  padding: 8px;
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 11px;
+}

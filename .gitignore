@@ -1,0 +1,9 @@
+node_modules/
+lib/**/*.map
+lib/types/**/*.js
+lib/tsconfig.tsbuildinfo
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example

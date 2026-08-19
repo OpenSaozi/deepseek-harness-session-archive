@@ -1,6 +1,4 @@
-# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
-# side as of the last confirmed-consistent state. Both languages carry equal authority;
-# after editing either side, bring the other along and re-record with:
-#   pnpm run verify-translation-pairing --write packages/client/ui-session-archive/README.md
-README.md: 623d8d4f9b7bf11b2d34b591d5b783ebc974587c
-README.zh.md: 0e95474187b1f9fae5487b38867e21c3b9e041eb
+# Standalone plugin README pair: README.md is Chinese (GitHub default),
+# README.en.md is English. Both languages carry equal authority.
+README.md: 6ee95e19584d8c5bcf808473b66a9dfd323666cc
+README.en.md: 3a73fe33fd4a0e17aca762fc591da23520e4d004

@@ -51,11 +51,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OpenSaozi/deepseek-harness-session-archive.git"
+    "url": "git+https://github.com/OpenSaozi/dsh-session-archive.git"
   },
-  "homepage": "https://github.com/OpenSaozi/deepseek-harness-session-archive#readme",
+  "homepage": "https://github.com/OpenSaozi/dsh-session-archive#readme",
   "bugs": {
-    "url": "https://github.com/OpenSaozi/deepseek-harness-session-archive/issues"
+    "url": "https://github.com/OpenSaozi/dsh-session-archive/issues"
   },
   "keywords": [
     "deepseek",

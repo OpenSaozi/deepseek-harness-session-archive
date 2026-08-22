@@ -41,6 +41,7 @@ const workspaceState = (
   items: readonly WorkspaceView[], archivedSessionIds: readonly SessionId[] = [],
 ): WorkspaceListState => ({
   items, archivedSessionIds, state: 'idle', phase: 'ready', error: null, baselinesReady: true,
+  recentWorkspaceId: undefined,
 })
 
 function hook<T>(snapshot: T) {

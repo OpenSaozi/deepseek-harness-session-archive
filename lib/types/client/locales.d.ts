@@ -7,9 +7,8 @@ export declare const zh: {
     'archive.section.aria': string;
     'archive.list.aria': string;
     'archive.empty': string;
-    'archive.restore': string;
-    'archive.restoring': string;
-    'archive.restore.aria': string;
+    'archive.close': string;
+    'archive.foot.hint': string;
 };
 /** Translation dictionary key type. */
 export type ArchiveLocaleKey = keyof typeof zh;

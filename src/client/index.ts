@@ -1,18 +1,34 @@
-/** Browser half: register the archive sidebar section into ui-workspace's slot. */
+/**
+ * Browser half: a sidebar footer action plus an overlay panel.
+ *
+ * Both seats are declared by the harness itself (`sidebar.footer.action` from
+ * ui-sidebar, `shell.overlay` from ui-layout), so this package mounts without
+ * any change to the harness. The archive set, the only durable fact here, comes
+ * from `ctx.workspaces` through the global standard hook kit; this package adds
+ * presentation and nothing else.
+ */
 import type { ClientContext, SessionId } from '@deepseek-ai/dsh-client-runtime/client'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
-import { ArchivedSessions } from './ArchivedSessions.tsx'
-import type { ArchiveInjected } from './ArchivedSessions.tsx'
+import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
+import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
+import { createArchivePanel } from './ArchivePanel.tsx'
+import { createArchiveButton } from './ArchiveButton.tsx'
+import { createArchivePanelStore } from './store.ts'
 import { LOCALE_NS, zh, en } from './locales.ts'
 
-export type { ArchiveInjected, ArchivedSessionsProps } from './ArchivedSessions.tsx'
+export type { ArchiveInjected, ArchivedSessionsProps, ArchiveTranslate } from './ArchivedSessions.tsx'
+export type { ArchiveButtonProps, ArchiveButtonDeps } from './ArchiveButton.tsx'
+export type { ArchivePanelProps, ArchivePanelDeps } from './ArchivePanel.tsx'
+export type { ArchivePanelState, ArchivePanelPlacement } from './store.ts'
 
-/** Required services: slot registry, workspaces, sessions, and locale. */
-export const inject = ['slots', 'workspaces', 'sessions', 'locale']
+/** Registrant identity for both list seats. */
+const SEAT_ID = 'session-archive'
+
+/** Required services: slot registry, sessions, and locale. */
+export const inject = ['slots', 'sessions', 'locale']
 
 /**
- * Register dictionaries and mount the archive component into sidebar.workspaces.archive.
+ * Register dictionaries, then mount the footer action and the overlay panel.
  * @param ctx - client root context.
  */
 export function apply(ctx: ClientContext): void {
@@ -25,15 +41,21 @@ export function apply(ctx: ClientContext): void {
     }
   }, 'ui-session-archive: locales')
 
-  const injected = (): ArchiveInjected => ({
-    open: (sessionId: SessionId) => { ctx.sessions.open(sessionId) },
-    unarchiveSession: async (sessionId: SessionId) => { await ctx.workspaces.unarchiveSession(sessionId) },
-    t: ctx.locale.bind(LOCALE_NS),
-  })
+  // One store instance backs both seats, so the action's pressed state and the
+  // panel's mounted state are the same fact rather than two that can diverge.
+  const store = createArchivePanelStore()
+  const t = ctx.locale.bind(LOCALE_NS)
+  const openSession = (sessionId: SessionId): void => { ctx.sessions.open(sessionId) }
 
-  ctx.slots.inject('sidebar.workspaces.archive', () =>
+  ctx.slots.inject('sidebar.footer.action', () =>
     ctx.slots.register({
-      name: 'sidebar.workspaces.archive',
-      inject: injected,
-    }, ArchivedSessions))
+      name: 'sidebar.footer.action',
+      id: SEAT_ID,
+    }, createArchiveButton({ store, t })))
+
+  ctx.slots.inject('shell.overlay', () =>
+    ctx.slots.register({
+      name: 'shell.overlay',
+      id: SEAT_ID,
+    }, createArchivePanel({ store, open: openSession, t })))
 }

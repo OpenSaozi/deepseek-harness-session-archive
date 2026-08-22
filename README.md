@@ -1,54 +1,54 @@
 # DSH Plugin: UI Session Archive
 
-中文 | [English](README.en.md)
+[中文](README.zh.md) | English
 
-为 [DeepSeek Harness](https://github.com/deepseek-ai/DeepSeek-Harness) 网页版提供**会话归档与还原管理**功能，让你把暂时不用的会话从主侧边栏隐藏归档，并在底部的折叠列表中随时查看历史与一键还原。
+Provides **session archive management and restoration** features for the [DeepSeek Harness](https://github.com/deepseek-ai/DeepSeek-Harness) web interface, hiding inactive conversations from the main workspace list while keeping them accessible and restorable from a dedicated sidebar section.
 
-## 适用人群与场景
+## Target Audience and Use Cases
 
-适合日常对话较多、希望保持侧边栏干净清爽，同时又需要完整保留历史会话以便随时回溯和恢复的开发者与用户。
+Designed for users with many active conversations who want to keep the sidebar uncluttered while preserving complete historical transcripts for later review and restoration.
 
-## 核心特性
+## Key Features
 
-- **一键归档与还原**：在会话操作菜单中一键归档；在侧边栏底部折叠面板中一键还原到原工作区。
-- **纯插件化 Slot 挂载**：通过 `sidebar.workspaces.archive` 动态注入，卸载插件后不留任何多余 UI DOM。
-- **无损生命周期保障**：归档仅在活动列表中隐藏会话，不删除任何底层的会话日志或上下文数据。
-- **历史随时可读**：即使处于已归档状态，依然可以直接点击打开并查看历史对话记录。
+- **One-Click Archive and Restore**: Archive sessions from the session action menu, and restore them back to their original workspaces from the sidebar footer.
+- **Pure Slot-Based Composition**: Injects seamlessly through the `sidebar.workspaces.archive` slot without leaving redundant UI artifacts when unmounted.
+- **Non-Destructive Lifecycle**: Archiving hides sessions from active grouping surfaces without altering underlying transcript logs or workspace records.
+- **Readily Accessible History**: Archived conversations can still be opened and viewed directly from the archive disclosure.
 
-## 极简安装与使用
+## Installation and Quick Start
 
-请把经过评审的提交安装进 Web profile。仓库自带 `dsh.bundle` 配置和预构建运行文件，通过 Git 安装无需在本地执行构建：
+Install a reviewed revision into your Web profile. The repository tracks prebuilt `lib/` artifacts, so Git installation requires no local build step:
 
 ```sh
 dsh plugin --profile web add github:OpenSaozi/dsh-session-archive#<commit-sha>
 ```
 
-安装后刷新页面，左侧边栏底部会自动出现“已归档会话 (n)”折叠区域。
+After installation, refresh the page to access the "Archived (n)" disclosure at the bottom of the sidebar.
 
-## 兼容性说明
+## Compatibility
 
-本插件要求 DeepSeek Harness 中的 `@deepseek-ai/dsh-client-ui-workspace` 包已声明 `sidebar.workspaces.archive` 子 Slot。
+This plugin requires a DeepSeek Harness version whose `@deepseek-ai/dsh-client-ui-workspace` package declares the `sidebar.workspaces.archive` child slot.
 
-## 存储与隐私安全
+## Storage and Privacy
 
-插件仅调用宿主提供的注册表级归档接口，不独立持久化任何提示词、模型回复或敏感凭据。
+The plugin consumes only the host-owned workspace registry archive APIs and does not store prompt text, model responses, or private credentials.
 
-## 模型体验
+## Model Experience
 
-### 请求上下文与条件
+### Request Context and Condition
 
-#### 模型看到的内容
+#### What the model sees
 
-无。归档与还原操作不向模型发送任何额外提示词、消息、工具定义或请求字段。
+Nothing. Archive and restore actions inject no `system` prompt text, messages, tool schemas, or provider request fields.
 
-#### Token 影响
+#### Token effect
 
-直接 token 数为零。
+Zero direct tokens.
 
-#### KV Cache 影响
+#### KV Cache effect
 
-无；归档与还原操作不会发起或改变模型推理请求。
+None; archive and restore operations do not issue or alter model inference requests.
 
-## 已知限制与暂缓事项
+## Known Limitations and Deferred Work
 
-- **仅限文字与标准会话展示**——归档面板主要用于会话的查看与还原，不在归档列表内部直接提供重命名等复杂管理动作。
+- **Inspection and restoration only** — the archive disclosure focuses on history viewing and restoration, without nested session renaming actions inside the list.

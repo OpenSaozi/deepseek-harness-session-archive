@@ -9,9 +9,8 @@ export const zh = {
   'archive.section.aria': '已归档会话',
   'archive.list.aria': '已归档会话列表',
   'archive.empty': '暂无已归档会话',
-  'archive.restore': '还原',
-  'archive.restoring': '还原中…',
-  'archive.restore.aria': '还原会话“{name}”',
+  'archive.close': '关闭已归档会话面板',
+  'archive.foot.hint': '点一条打开该会话 · 拖动标题栏可移动',
 }
 
 /** Translation dictionary key type. */
@@ -23,7 +22,6 @@ export const en: Record<ArchiveLocaleKey, string> = {
   'archive.section.aria': 'Archived sessions',
   'archive.list.aria': 'Archived sessions list',
   'archive.empty': 'No archived sessions',
-  'archive.restore': 'Restore',
-  'archive.restoring': 'Restoring…',
-  'archive.restore.aria': 'Restore session "{name}"',
+  'archive.close': 'Close archived sessions panel',
+  'archive.foot.hint': 'Click a row to open it · drag the header to move',
 }

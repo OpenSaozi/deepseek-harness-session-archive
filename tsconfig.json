@@ -10,7 +10,8 @@
     { "path": "../../runtime-diagnostics/invariants" },
     { "path": "../locale" },
     { "path": "../runtime" },
+    { "path": "../ui-layout" },
     { "path": "../ui-primitives" },
-    { "path": "../ui-workspace" }
+    { "path": "../ui-sidebar" }
   ]
 }

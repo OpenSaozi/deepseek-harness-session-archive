@@ -1,73 +1,152 @@
-.archiveSection {
-  flex: none;
-  margin: 4px 0 0 -4px;
-  padding: 4px var(--dsh-session-list-edge-inset, 8px) 0 4px;
-  border-top: 1px solid var(--dsw-alias-border-l2);
-}
+/* Sidebar footer action */
 
-.archiveHeader {
+.archiveAction {
   width: 100%;
   height: 32px;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 0 6px;
+  gap: 8px;
+  padding: 0 8px;
   border: none;
+  border-radius: 6px;
   background: transparent;
   color: var(--dsw-alias-label-secondary);
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
-  border-radius: 6px;
   text-align: left;
 }
 
-.archiveHeader:hover {
+.archiveAction:hover {
   background: var(--dsw-alias-interactive-bg-hover);
 }
 
-.archiveHeaderTitle {
+.archiveActionOpen {
+  background: var(--dsw-alias-interactive-bg-active);
+  color: var(--dsw-alias-brand);
+}
+
+.archiveActionRail {
+  width: 32px;
+  justify-content: center;
+  padding: 0;
+}
+
+.archiveActionLabel {
   flex: 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 11px;
+}
+
+.archiveActionBadge {
+  flex: none;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 10px;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Overlay panel */
+
+.archivePanel {
+  position: absolute;
+  width: 288px;
+  display: flex;
+  flex-direction: column;
+  background: var(--dsw-alias-bg-layer-1);
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 10px;
+  box-shadow: 0 10px 32px rgb(0 0 0 / 18%), 0 2px 8px rgb(0 0 0 / 10%);
+  overflow: hidden;
+}
+
+.archivePanelHead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 6px 0 10px;
+  border-bottom: 1px solid var(--dsw-alias-border-l2);
+  color: var(--dsw-alias-label-secondary);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.archivePanelHead:active {
+  cursor: grabbing;
+}
+
+.archivePanelTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
   font-weight: 500;
 }
 
+.archivePanelClose {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dsw-alias-label-tertiary);
+  cursor: pointer;
+}
+
+.archivePanelClose:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-secondary);
+}
+
+.archivePanelFoot {
+  flex: none;
+  padding: 6px 10px;
+  border-top: 1px solid var(--dsw-alias-border-l2);
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 10px;
+}
+
+/* List body */
+
 .archiveList {
-  max-height: 176px;
+  max-height: 288px;
   overflow-y: auto;
-  padding: 2px 0 4px;
-}
-
-.archiveRow {
-  min-height: 42px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 6px;
-  border-radius: 8px;
-}
-
-.archiveRow:hover {
-  background: color-mix(in srgb, var(--dsw-alias-interactive-bg-hover) 72%, transparent);
+  padding: 4px;
 }
 
 .archiveOpen {
-  flex: 1;
-  min-width: 0;
-  align-self: stretch;
+  width: 100%;
+  min-height: 42px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 2px;
-  padding: 0;
+  padding: 4px 6px;
   border: none;
+  border-radius: 8px;
   background: transparent;
-  color: inherit;
+  color: var(--dsw-alias-label-secondary);
   cursor: pointer;
   text-align: left;
+}
+
+.archiveOpen:hover {
+  background: color-mix(in srgb, var(--dsw-alias-interactive-bg-hover) 72%, transparent);
 }
 
 .archiveSelected {
@@ -98,29 +177,9 @@
   white-space: nowrap;
 }
 
-.restoreButton {
-  flex: none;
-  height: 24px;
-  border: none;
-  background: transparent;
-  color: var(--dsw-alias-brand);
-  border-radius: 6px;
-  padding: 0 8px;
-  cursor: pointer;
-  font-size: 11px;
-}
-
-.restoreButton:hover:not(:disabled) {
-  background: var(--dsw-alias-interactive-bg-hover);
-}
-
-.restoreButton:disabled {
-  color: var(--dsw-alias-label-dimmed);
-  cursor: default;
-}
-
 .archiveEmpty {
-  padding: 8px;
+  padding: 12px 8px;
   color: var(--dsw-alias-label-tertiary);
   font-size: 11px;
+  text-align: center;
 }
